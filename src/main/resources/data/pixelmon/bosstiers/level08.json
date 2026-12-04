@@ -1,0 +1,47 @@
+{
+  "id": "level08",
+  "name": "level08",
+  "canRandomlySpawn": false,
+  "weight": 50,
+  "color": {
+    "r": 192,
+    "g": 192,
+    "b": 192,
+    "a": 255
+  },
+  "modelScaleFactor": 1.2,
+  "isMega": true,
+  "megaStoneObtainChance": 1,
+  "megaStoneRepeatChance": 0.025,
+  "alwaysPalette": "",
+  "levelMultiplier": 1,
+  "extraLevels": 40,
+  "dropSets": [
+    {
+      "chance": 1,
+      "quantity": 1,
+      "drops": [
+        {
+          "weight": 1,
+          "name": "",
+          "item": "pixelmon:arc_chalice",
+          "commands": ["scoreboard players add @p BT 40"],
+          "ephemeral": true
+        }
+      ]
+    },
+    {
+      "chance": 1,
+      "quantity": 1,
+      "drops": [
+        {
+          "weight": 1,
+          "name": "",
+          "item": "pixelmon:arc_chalice",
+          "commands": ["scoreboard players add @p bossCounter 1"],
+          "ephemeral": true
+        }
+      ]
+    }
+  ]
+}
