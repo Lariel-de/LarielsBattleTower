@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "type": "pixelmon:constant",
+    "value": {
+      "health": 20.0,
+      "eyeHeight": 1.9,
+      "dimensions": {
+        "width": 0.65,
+        "height": 2.0
+      },
+      "pushable": false,
+      "child": false,
+      "invulnerable": false,
+      "immovable": false,
+      "nameplate": true
+    }
+  },
+  "names": {
+    "type": "pixelmon:uniformly_random",
+    "values": ["Sora - Ebene 04"]
+  },
+  "models": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:player",
+      "slim": true,
+      "texture": {
+        "type": "pixelmon:fallback",
+        "resource": {
+          "resource": "pixelmon:textures/steve/lass2.png",
+          "fallback": "pixelmon:textures/steve/lass2.png"
+        }
+      }
+    }
+  },
+  "party": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:random_combination",
+      "options": [
+        "Carbink lvl:25",
+        "Torkoal lvl:25",
+        "Reuniclus lvl:25",
+        "Slowbro lvl:25",
+        "Bronzong lvl:25",
+        "Aromatisse lvl:25",
+        "Escavalier lvl:25",
+        "Gigalith lvl:25",
+        "Claydol lvl:25",
+        "Drampa lvl:25"
+      ],
+      "min_selections": 4,
+      "max_selections": 5
+    }
+  },
+  "interactions": {
+    "type": "pixelmon:constant",
+    "value": {
+      "interactions": [
+        {
+          "event": "pixelmon:hit_with_poke_ball",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Ich nehme deine Herausforderung an!"
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:right_click",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Mit langsamen Pokemon kontrolliere ich den Raum."
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:close_dialogue",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:player_start_npc_battle",
+                "battle_rules": "pixelmon:ag",
+                "ai_mode": "pixelmon:advanced"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ai_provider": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:stand_and_look",
+      "look_distance": 10.0,
+      "swim": false
+    }
+  }
+}

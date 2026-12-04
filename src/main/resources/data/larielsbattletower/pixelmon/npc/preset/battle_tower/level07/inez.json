@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "type": "pixelmon:constant",
+    "value": {
+      "health": 20.0,
+      "eyeHeight": 1.9,
+      "dimensions": {
+        "width": 0.65,
+        "height": 2.0
+      },
+      "pushable": false,
+      "child": false,
+      "invulnerable": false,
+      "immovable": false,
+      "nameplate": true
+    }
+  },
+  "names": {
+    "type": "pixelmon:uniformly_random",
+    "values": ["Inez - Ebene 07"]
+  },
+  "models": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:player",
+      "slim": true,
+      "texture": {
+        "type": "pixelmon:fallback",
+        "resource": {
+          "resource": "pixelmon:textures/steve/ornithologist_f.png",
+          "fallback": "pixelmon:textures/steve/ornithologist_f.png"
+        }
+      }
+    }
+  },
+  "party": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:random_combination",
+      "options": [
+        "Pincurchin lvl:40",
+        "Raichu lvl:40",
+        "Indeedee lvl:40",
+        "Hatterene lvl:40",
+        "Hawlucha lvl:40",
+        "Rillaboom lvl:40",
+        "TapuKoko lvl:40",
+        "TapuBulu lvl:40",
+        "Espeon lvl:40",
+        "Miraidon lvl:40"
+      ],
+      "min_selections": 5,
+      "max_selections": 6
+    }
+  },
+  "interactions": {
+    "type": "pixelmon:constant",
+    "value": {
+      "interactions": [
+        {
+          "event": "pixelmon:hit_with_poke_ball",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Ich nehme deine Herausforderung an!"
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:right_click",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Terrain und Setup entscheiden, wer zuerst zuschlaegt."
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:close_dialogue",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:player_start_npc_battle",
+                "battle_rules": "pixelmon:ag",
+                "ai_mode": "pixelmon:advanced"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ai_provider": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:stand_and_look",
+      "look_distance": 10.0,
+      "swim": false
+    }
+  }
+}

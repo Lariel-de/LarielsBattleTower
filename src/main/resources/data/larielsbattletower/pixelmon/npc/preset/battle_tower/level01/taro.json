@@ -1,0 +1,131 @@
+{
+  "properties": {
+    "type": "pixelmon:constant",
+    "value": {
+      "health": 20.0,
+      "eyeHeight": 1.9,
+      "dimensions": {
+        "width": 0.65,
+        "height": 2.0
+      },
+      "pushable": false,
+      "child": false,
+      "invulnerable": false,
+      "immovable": false,
+      "nameplate": true
+    }
+  },
+  "names": {
+    "type": "pixelmon:uniformly_random",
+    "values": ["Taro - Ebene 01"]
+  },
+  "models": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:player",
+      "slim": true,
+      "texture": {
+        "type": "pixelmon:fallback",
+        "resource": {
+          "resource": "pixelmon:textures/steve/youngster2.png",
+          "fallback": "pixelmon:textures/steve/youngster2.png"
+        }
+      }
+    }
+  },
+  "party": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:random_combination",
+      "options": [
+        "Bulbasaur lvl:10",
+        "Charmander lvl:10",
+        "Squirtle lvl:10",
+        "Ekans lvl:10",
+        "Pikachu lvl:10",
+        "Sandshrew lvl:10",
+        "Oddish lvl:10",
+        "Goldeen lvl:10",
+        "Cubone lvl:10",
+        "Psyduck lvl:10"
+      ],
+      "min_selections": 3,
+      "max_selections": 4
+    }
+  },
+  "interactions": {
+    "type": "pixelmon:constant",
+    "value": {
+      "interactions": [
+        {
+          "event": "pixelmon:hit_with_poke_ball",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Ich nehme deine Herausforderung an!"
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:right_click",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:open_dialogue",
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "Ich spiele mit Status und kleinen Tricks."
+              }
+            ]
+          }
+        },
+        {
+          "event": "pixelmon:close_dialogue",
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
+          "results": {
+            "type": "pixelmon:constant",
+            "value": [
+              {
+                "type": "pixelmon:player_start_npc_battle",
+                "battle_rules": "pixelmon:ag",
+                "ai_mode": "pixelmon:advanced"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ai_provider": {
+    "type": "pixelmon:constant",
+    "value": {
+      "type": "pixelmon:stand_and_look",
+      "look_distance": 10.0,
+      "swim": false
+    }
+  }
+}
