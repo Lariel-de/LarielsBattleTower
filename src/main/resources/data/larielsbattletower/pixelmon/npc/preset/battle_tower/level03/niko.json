@@ -1,131 +1,151 @@
 {
-  "properties": {
-    "type": "pixelmon:constant",
-    "value": {
-      "health": 20.0,
-      "eyeHeight": 1.9,
-      "dimensions": {
-        "width": 0.65,
-        "height": 2.0
-      },
-      "pushable": false,
-      "child": false,
-      "invulnerable": false,
-      "immovable": false,
-      "nameplate": true
-    }
-  },
-  "names": {
-    "type": "pixelmon:uniformly_random",
-    "values": ["Niko - Ebene 03"]
-  },
-  "models": {
-    "type": "pixelmon:constant",
-    "value": {
-      "type": "pixelmon:player",
-      "slim": false,
-      "texture": {
-        "type": "pixelmon:fallback",
-        "resource": {
-          "resource": "pixelmon:textures/steve/fisherman.png",
-          "fallback": "pixelmon:textures/steve/fisherman.png"
-        }
-      }
-    }
-  },
-  "party": {
-    "type": "pixelmon:constant",
-    "value": {
-      "type": "pixelmon:random_combination",
-      "options": [
-        "Wailmer lvl:20",
-        "Tentacool lvl:20",
-        "Golduck lvl:20",
-        "Pelipper lvl:20",
-        "Seadra lvl:20",
-        "Omanyte lvl:20",
-        "Kabuto lvl:20",
-        "Qwilfish lvl:20",
-        "Psyduck lvl:20",
-        "Staryu lvl:20"
-      ],
-      "min_selections": 4,
-      "max_selections": 5
-    }
-  },
-  "interactions": {
-    "type": "pixelmon:constant",
-    "value": {
-      "interactions": [
-        {
-          "event": "pixelmon:hit_with_poke_ball",
-          "conditions": {
-            "player": {
-              "key": "pixelmon:player",
-              "type": "pixelmon:context_player"
-            },
-            "type": "pixelmon:can_battle"
-          },
-          "results": {
-            "type": "pixelmon:constant",
-            "value": [
-              {
-                "type": "pixelmon:open_dialogue",
-                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
-                "message": "Ich nehme deine Herausforderung an!"
-              }
-            ]
-          }
-        },
-        {
-          "event": "pixelmon:right_click",
-          "conditions": {
-            "player": {
-              "key": "pixelmon:player",
-              "type": "pixelmon:context_player"
-            },
-            "type": "pixelmon:can_battle"
-          },
-          "results": {
-            "type": "pixelmon:constant",
-            "value": [
-              {
-                "type": "pixelmon:open_dialogue",
-                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
-                "message": "Ein bisschen Regen und ein schnelles Pokemon aendern alles."
-              }
-            ]
-          }
-        },
-        {
-          "event": "pixelmon:close_dialogue",
-          "conditions": {
-            "player": {
-              "key": "pixelmon:player",
-              "type": "pixelmon:context_player"
-            },
-            "type": "pixelmon:can_battle"
-          },
-          "results": {
-            "type": "pixelmon:constant",
-            "value": [
-              {
-                "type": "pixelmon:player_start_npc_battle",
-                "battle_rules": "pixelmon:ag",
-                "ai_mode": "pixelmon:advanced"
-              }
-            ]
-          }
-        }
-      ]
-    }
-  },
-  "ai_provider": {
-    "type": "pixelmon:constant",
-    "value": {
-      "type": "pixelmon:stand_and_look",
-      "look_distance": 10.0,
-      "swim": false
-    }
-  }
+    "properties":  {
+                       "value":  {
+                                     "pushable":  false,
+                                     "immovable":  false,
+                                     "child":  false,
+                                     "nameplate":  true,
+                                     "eyeHeight":  1.9,
+                                     "dimensions":  {
+                                                        "height":  2,
+                                                        "width":  0.65
+                                                    },
+                                     "health":  20,
+                                     "invulnerable":  false
+                                 },
+                       "type":  "pixelmon:constant"
+                   },
+    "names":  {
+                  "type":  "pixelmon:uniformly_random",
+                  "values":  [
+                                 "BT Ebene 03 - Niko"
+                             ]
+              },
+    "models":  {
+                   "value":  {
+                                 "texture":  {
+                                                 "resource":  {
+                                                                  "resource":  "pixelmon:textures/steve/blacksmith.png",
+                                                                  "fallback":  "pixelmon:textures/steve/blacksmith.png"
+                                                              },
+                                                 "type":  "pixelmon:fallback"
+                                             },
+                                 "type":  "pixelmon:player",
+                                 "slim":  true
+                             },
+                   "type":  "pixelmon:constant"
+               },
+    "party":  {
+                  "value":  {
+                                "min_selections":  5,
+                                "max_selections":  5,
+                                "options":  [
+                                                "Swadloon lvl:20",
+                                                "Kricketune lvl:20",
+                                                "Dustox lvl:20",
+                                                "Ledian lvl:20",
+                                                "Yanma lvl:20",
+                                                "Beautifly lvl:20",
+                                                "Beedrill lvl:20",
+                                                "Butterfree lvl:20",
+                                                "Ariados lvl:20",
+                                                "Charjabug lvl:20"
+                                            ],
+                                "type":  "pixelmon:random_combination"
+                            },
+                  "type":  "pixelmon:constant"
+              },
+    "interactions":  {
+                         "value":  {
+                                       "interactions":  [
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:hit_with_poke_ball",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "title":  "pixelmon.npc.dialogue.battle.trainer.wild",
+                                                                                                  "message":  "dialogue.larielsbattletower.battle_tower.type.bug",
+                                                                                                  "type":  "pixelmon:open_dialogue"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:right_click",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "title":  "pixelmon.npc.dialogue.battle.trainer.wild",
+                                                                                                  "message":  "dialogue.larielsbattletower.battle_tower.type.bug",
+                                                                                                  "type":  "pixelmon:open_dialogue"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:close_dialogue",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "battle_rules":  "pixelmon:ag",
+                                                                                                  "ai_mode":  "pixelmon:advanced",
+                                                                                                  "type":  "pixelmon:player_start_npc_battle"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "type":  "pixelmon:true"
+                                                                               },
+                                                                "event":  "pixelmon:win_battle",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "type":  "pixelmon:console_execute_command",
+                                                                                                  "commands":  [
+                                                                                                                   "scoreboard players add %player_name% BT 80",
+                                                                                                                   "scoreboard players add %player_name% bossCounter 5"
+                                                                                                               ]
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            }
+                                                        ]
+                                   },
+                         "type":  "pixelmon:constant"
+                     },
+    "ai_provider":  {
+                        "value":  {
+                                      "swim":  false,
+                                      "look_distance":  10,
+                                      "type":  "pixelmon:stand_and_look"
+                                  },
+                        "type":  "pixelmon:constant"
+                    }
 }

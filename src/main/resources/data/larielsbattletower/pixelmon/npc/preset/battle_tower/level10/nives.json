@@ -1,0 +1,151 @@
+{
+    "properties":  {
+                       "value":  {
+                                     "pushable":  false,
+                                     "immovable":  false,
+                                     "child":  false,
+                                     "nameplate":  true,
+                                     "eyeHeight":  1.9,
+                                     "dimensions":  {
+                                                        "height":  2,
+                                                        "width":  0.65
+                                                    },
+                                     "health":  20,
+                                     "invulnerable":  false
+                                 },
+                       "type":  "pixelmon:constant"
+                   },
+    "names":  {
+                  "type":  "pixelmon:uniformly_random",
+                  "values":  [
+                                 "BT Ebene 10 - Nives"
+                             ]
+              },
+    "models":  {
+                   "value":  {
+                                 "texture":  {
+                                                 "resource":  {
+                                                                  "resource":  "pixelmon:textures/steve/youngster2.png",
+                                                                  "fallback":  "pixelmon:textures/steve/youngster2.png"
+                                                              },
+                                                 "type":  "pixelmon:fallback"
+                                             },
+                                 "type":  "pixelmon:player",
+                                 "slim":  false
+                             },
+                   "type":  "pixelmon:constant"
+               },
+    "party":  {
+                  "value":  {
+                                "min_selections":  6,
+                                "max_selections":  6,
+                                "options":  [
+                                        "Groudon lvl:55",
+                                        "Kyogre lvl:55",
+                                        "Rayquaza lvl:55",
+                                        "Ho-Oh lvl:55",
+                                        "Lugia lvl:55",
+                                        "Reshiram lvl:55",
+                                        "Zekrom lvl:55",
+                                        "Eternatus form:ordinary lvl:55",
+                                        "Arceus lvl:55",
+                                        "Kyurem lvl:55"
+                                ],
+                                "type":  "pixelmon:random_combination"
+                            },
+                  "type":  "pixelmon:constant"
+              },
+    "interactions":  {
+                         "value":  {
+                                       "interactions":  [
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:hit_with_poke_ball",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "title":  "pixelmon.npc.dialogue.battle.trainer.wild",
+                                                                                                  "message":  "dialogue.larielsbattletower.battle_tower.level10.nives",
+                                                                                                  "type":  "pixelmon:open_dialogue"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:right_click",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "title":  "pixelmon.npc.dialogue.battle.trainer.wild",
+                                                                                                  "message":  "dialogue.larielsbattletower.battle_tower.level10.nives",
+                                                                                                  "type":  "pixelmon:open_dialogue"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "player":  {
+                                                                                                  "key":  "pixelmon:player",
+                                                                                                  "type":  "pixelmon:context_player"
+                                                                                              },
+                                                                                   "type":  "pixelmon:can_battle"
+                                                                               },
+                                                                "event":  "pixelmon:close_dialogue",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "battle_rules":  "pixelmon:ag",
+                                                                                                  "ai_mode":  "pixelmon:advanced",
+                                                                                                  "type":  "pixelmon:player_start_npc_battle"
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            },
+                                                            {
+                                                                "conditions":  {
+                                                                                   "type":  "pixelmon:true"
+                                                                               },
+                                                                "event":  "pixelmon:win_battle",
+                                                                "results":  {
+                                                                                "value":  [
+                                                                                              {
+                                                                                                  "type":  "pixelmon:console_execute_command",
+                                                                                                  "commands":  [
+                                                                                                                   "scoreboard players add %player_name% BT 350",
+                                                                                                                   "scoreboard players add %player_name% bossCounter 5"
+                                                                                                               ]
+                                                                                              }
+                                                                                          ],
+                                                                                "type":  "pixelmon:constant"
+                                                                            }
+                                                            }
+                                                        ]
+                                   },
+                         "type":  "pixelmon:constant"
+                     },
+    "ai_provider":  {
+                        "value":  {
+                                      "swim":  false,
+                                      "look_distance":  10,
+                                      "type":  "pixelmon:stand_and_look"
+                                  },
+                        "type":  "pixelmon:constant"
+                    }
+}

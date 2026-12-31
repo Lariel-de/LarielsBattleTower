@@ -1,64 +1,84 @@
 {
   "properties": {
-    "type": "pixelmon:constant",
     "value": {
-      "health": 20.0,
+      "pushable": false,
+      "immovable": false,
+      "child": false,
+      "nameplate": true,
       "eyeHeight": 1.9,
       "dimensions": {
-        "width": 0.65,
-        "height": 2.0
+        "height": 2,
+        "width": 0.65
       },
-      "pushable": false,
-      "child": false,
-      "invulnerable": false,
-      "immovable": false,
-      "nameplate": true
-    }
+      "health": 20,
+      "invulnerable": false
+    },
+    "type": "pixelmon:constant"
   },
   "names": {
     "type": "pixelmon:uniformly_random",
-    "values": ["Inez - Ebene 07"]
+    "values": [
+      "BT Ebene 07 - Inez"
+    ]
   },
   "models": {
-    "type": "pixelmon:constant",
     "value": {
-      "type": "pixelmon:player",
-      "slim": true,
       "texture": {
-        "type": "pixelmon:fallback",
         "resource": {
-          "resource": "pixelmon:textures/steve/ornithologist_f.png",
-          "fallback": "pixelmon:textures/steve/ornithologist_f.png"
-        }
-      }
-    }
+          "resource": "pixelmon:textures/steve/youngster2.png",
+          "fallback": "pixelmon:textures/steve/youngster2.png"
+        },
+        "type": "pixelmon:fallback"
+      },
+      "type": "pixelmon:player",
+      "slim": true
+    },
+    "type": "pixelmon:constant"
   },
   "party": {
-    "type": "pixelmon:constant",
     "value": {
-      "type": "pixelmon:random_combination",
+      "min_selections": 6,
+      "max_selections": 6,
       "options": [
-        "Pincurchin lvl:40",
-        "Raichu lvl:40",
-        "Indeedee lvl:40",
-        "Hatterene lvl:40",
-        "Hawlucha lvl:40",
-        "Rillaboom lvl:40",
-        "TapuKoko lvl:40",
-        "TapuBulu lvl:40",
-        "Espeon lvl:40",
-        "Miraidon lvl:40"
+        "Armarouge lvl:40",
+        "Centiskorch lvl:40",
+        "Ceruledge lvl:40",
+        "Flareon lvl:40",
+        "Emboar lvl:40",
+        "Incineroar lvl:40",
+        "Skeledirge lvl:40",
+        "Charizard lvl:40",
+        "Delphox lvl:40",
+        "Infernape lvl:40"
       ],
-      "min_selections": 5,
-      "max_selections": 6
-    }
+      "type": "pixelmon:random_combination"
+    },
+    "type": "pixelmon:constant"
   },
   "interactions": {
-    "type": "pixelmon:constant",
     "value": {
       "interactions": [
         {
+          "conditions": {
+            "player": {
+              "key": "pixelmon:player",
+              "type": "pixelmon:context_player"
+            },
+            "type": "pixelmon:can_battle"
+          },
           "event": "pixelmon:hit_with_poke_ball",
+          "results": {
+            "value": [
+              {
+                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
+                "message": "dialogue.larielsbattletower.battle_tower.type.fire",
+                "type": "pixelmon:open_dialogue"
+              }
+            ],
+            "type": "pixelmon:constant"
+          }
+        },
+        {
           "conditions": {
             "player": {
               "key": "pixelmon:player",
@@ -66,39 +86,19 @@
             },
             "type": "pixelmon:can_battle"
           },
-          "results": {
-            "type": "pixelmon:constant",
-            "value": [
-              {
-                "type": "pixelmon:open_dialogue",
-                "title": "pixelmon.npc.dialogue.battle.trainer.wild",
-                "message": "Ich nehme deine Herausforderung an!"
-              }
-            ]
-          }
-        },
-        {
           "event": "pixelmon:right_click",
-          "conditions": {
-            "player": {
-              "key": "pixelmon:player",
-              "type": "pixelmon:context_player"
-            },
-            "type": "pixelmon:can_battle"
-          },
           "results": {
-            "type": "pixelmon:constant",
             "value": [
               {
-                "type": "pixelmon:open_dialogue",
                 "title": "pixelmon.npc.dialogue.battle.trainer.wild",
-                "message": "Terrain und Setup entscheiden, wer zuerst zuschlaegt."
+                "message": "dialogue.larielsbattletower.battle_tower.type.fire",
+                "type": "pixelmon:open_dialogue"
               }
-            ]
+            ],
+            "type": "pixelmon:constant"
           }
         },
         {
-          "event": "pixelmon:close_dialogue",
           "conditions": {
             "player": {
               "key": "pixelmon:player",
@@ -106,26 +106,46 @@
             },
             "type": "pixelmon:can_battle"
           },
+          "event": "pixelmon:close_dialogue",
           "results": {
-            "type": "pixelmon:constant",
             "value": [
               {
-                "type": "pixelmon:player_start_npc_battle",
                 "battle_rules": "pixelmon:ag",
-                "ai_mode": "pixelmon:advanced"
+                "ai_mode": "pixelmon:advanced",
+                "type": "pixelmon:player_start_npc_battle"
               }
-            ]
+            ],
+            "type": "pixelmon:constant"
+          }
+        },
+        {
+          "conditions": {
+            "type": "pixelmon:true"
+          },
+          "event": "pixelmon:win_battle",
+          "results": {
+            "value": [
+              {
+                "type": "pixelmon:console_execute_command",
+                "commands": [
+                  "scoreboard players add %player_name% BT 180",
+                  "scoreboard players add %player_name% bossCounter 5"
+                ]
+              }
+            ],
+            "type": "pixelmon:constant"
           }
         }
       ]
-    }
+    },
+    "type": "pixelmon:constant"
   },
   "ai_provider": {
-    "type": "pixelmon:constant",
     "value": {
-      "type": "pixelmon:stand_and_look",
-      "look_distance": 10.0,
-      "swim": false
-    }
+      "swim": false,
+      "look_distance": 10,
+      "type": "pixelmon:stand_and_look"
+    },
+    "type": "pixelmon:constant"
   }
 }

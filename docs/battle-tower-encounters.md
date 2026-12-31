@@ -1,41 +1,30 @@
-# Battle Tower: PowerScore, Bosse und Trainer (Pixelmon 1.21.1 / 9.4.3)
+# Battle Tower: PowerScore, Bosses und Trainer (Pixelmon 1.21.1 / 9.4.3)
 
-Dieses Konzept ist jetzt mit den Ressourcen im Mod verknuepft. Der vollstaendige, nach PowerScore sortierbare Katalog steht in [`battle-tower-powerscores.csv`](battle-tower-powerscores.csv). Er enthaelt die 1.029 Speziesdefinitionen aus Pixelmon 9.4.3, jeweils mit Basisform, Basiswertsumme (BST), PowerScore, Ebene und Pixelmon-Tags. Formen mit eigenen Kampfwerten sind nicht als separate Spezieszeilen aufgefuehrt.
+Die Battle Tower hat elf Ebenen: `level00` bis `level10`. Der vollstaendige Spezieskatalog liegt in [`battle-tower-powerscores.csv`](battle-tower-powerscores.csv). Er bewertet alle 1.029 Speziesdefinitionen der installierten Pixelmon-Version und ordnet sie einer Ebene zu. Die bisher in `level09` zusammengefassten legendären und mystischen Spezies bilden jetzt `level10`.
 
-## 1. Wilde Boss-Pokemon
+## PowerScore und Spawn-Auswahl
 
-### PowerScore-Modell
+Der PowerScore (PS) ist ein interner Sortierwert, kein Pixelmon-Spielwert:
 
-Der PowerScore (PS) ist eine Sortierhilfe, kein Pixelmon-Spielwert:
+`PS = BST + Faehigkeits-/Rollen-Modifikator`
 
-`PS = BST + gezielter Faehigkeits-/Rollen-Modifikator`
+BST ist die Summe der sechs Basis-Kampfwerte der Pixelmon-Basisform. Der normalerweise null betragende Modifikator bildet relevante Faehigkeiten, Setup-Rollen und starke/limitierte Movesets ab. Beispiele: Azumarill +45, Medicham +40, Shedinja/Serperior +35, Breloom +30; Slaking -90 wegen Truant, Regigigas -70 wegen Slow Start. Saemtliche angewandten Modifikatoren und Tags stehen pro Spezies in der CSV. Formen, Mega-Formen und Boss-Sets koennen gesonderte Werte rechtfertigen.
 
-BST stammt aus den Basis-Kampfwerten der Pixelmon-Speziesdefinition. Der Modifikator ist normalerweise 0; dokumentierte Ausnahmen bilden gezielt starke oder einschraenkende Faehigkeiten/Rollen ab. Der Wert wird auf eine ganze Zahl gerundet. Das Modell ist absichtlich nachvollziehbar und kann bei neuen Sets manuell angepasst werden.
+| Ebene / BossTier | PowerScore | Spezies | Extra-Level | Boss-BT |
+|---|---:|---:|---:|---:|
+| 00 | <=270 | 91 | 0 | 5 |
+| 01 | 271-320 | 169 | 2 | 10 |
+| 02 | 321-360 | 86 | 4 | 15 |
+| 03 | 361-400 | 51 | 6 | 20 |
+| 04 | 401-440 | 103 | 8 | 25 |
+| 05 | 441-480 | 120 | 10 | 30 |
+| 06 | 481-520 | 193 | 12 | 35 |
+| 07 | 521-560 | 89 | 14 | 40 |
+| 08 | 561-600 | 94 | 16 | 45 |
+| 09 | 601-640 | 11 | 18 | 50 |
+| 10 | >=641 | 22 | 20 | 55 |
 
-Wichtige Modifikatoren: Azumarill +45, Medicham +40, Diggersby/Shedinja/Serperior +35, Breloom/Aegislash +30, Mimikyu/Kingambit/Dracovish/Maushold +25; starke Competitive-/Setup-Rollen wie Gyarados, Scizor, Volcarona, Toxapex, Greninja, Dragonite, Dragapult und die Pseudo-Legendaries erhalten +15 bis +20. Slaking erhaelt wegen Truant -90, Regigigas -70, Unown -50, Luvdisc -45, Archeops -25 und Delcatty -25. Die CSV enthaelt den tatsaechlich verwendeten Modifikator je Spezies.
-
-Alle Spezies im Pixelmon-Katalog sind bewertet, einschliesslich Legendärer, Mysteriöser, Ultra Beasts und Paradox-Pokemon. Diese sind damit nicht automatisch fuer jeden Kampf geeignet: sie landen durch ihre Werte ueberwiegend auf hohen Ebenen. Ein Boss-Set, eine Form oder ein Mega kann die Schwierigkeit weiter veraendern; solche Varianten muessen bei Bedarf separat bewertet werden.
-
-| Ebene / Bosstier | PowerScore | Anzahl Spezies | Erwartete Schwierigkeit |
-|---|---:|---:|---|
-| 00 | <=270 | 91 | Sehr leicht |
-| 01 | 271-320 | 169 | Leicht |
-| 02 | 321-360 | 86 | Leicht |
-| 03 | 361-400 | 51 | Leicht bis moderat |
-| 04 | 401-440 | 103 | Moderat |
-| 05 | 441-480 | 120 | Moderat |
-| 06 | 481-520 | 193 | Anspruchsvoll |
-| 07 | 521-560 | 89 | Anspruchsvoll |
-| 08 | 561-600 | 94 | Schwer |
-| 09 | 601-640 | 11 | Sehr schwer |
-| 10 | 641-680 | 20 | Endgame |
-| 11 | >=681 | 2 | Spitzenboss |
-
-Die Ebenen sind bewusst `level00` bis `level11` benannt, passend zu den vorhandenen BossTier-Definitionen. Die Anzahl stammt aus der CSV und schliesst Pixelmons `MissingNo`-Definition ein; sie ist keine Spawn-Gewichtung. Hohe Ebenen haben kleinere Pools und sollen entsprechend selten bzw. gezielt eingesetzt werden.
-
-### Spawn-Commands
-
-Pixelmons `/pokespawn` akzeptiert den BossTier als Pokemon-Spec `boss:<tier>`. Diese Beispiel-Commands spawnen je ein Pokemon auf dem zugehoerigen Tier:
+Die Boss-Pokemon werden mit den entsprechenden Pixelmon-Tiers gespawnt. Ein Beispiel pro Ebene:
 
 | Ebene | Command | Ebene | Command |
 |---|---|---|---|
@@ -43,45 +32,35 @@ Pixelmons `/pokespawn` akzeptiert den BossTier als Pokemon-Spec `boss:<tier>`. D
 | 01 | `/pokespawn Pikachu boss:level01` | 07 | `/pokespawn Arcanine boss:level07` |
 | 02 | `/pokespawn Elekid boss:level02` | 08 | `/pokespawn Gholdengo boss:level08` |
 | 03 | `/pokespawn Butterfree boss:level03` | 09 | `/pokespawn Dragonite boss:level09` |
-| 04 | `/pokespawn Pelipper boss:level04` | 10 | `/pokespawn Mewtwo boss:level10` |
-| 05 | `/pokespawn Darmanitan boss:level05` | 11 | `/pokespawn Arceus boss:level11` |
+| 04 | `/pokespawn Pelipper boss:level04` | 10 | `/pokespawn Arceus boss:level10` |
+| 05 | `/pokespawn Darmanitan boss:level05` |  |  |
 
-Ersetze den Speziesnamen durch einen Eintrag der gewuenschten Ebene in der CSV. `boss:level00` bis `boss:level11` entspricht den IDs in `src/main/resources/data/pixelmon/bosstiers/`. Die Ebene bestimmt den vorhandenen Pixelmon-BossTier (unter anderem Level-/Drop-Konfiguration), nicht die Speziesauswahl.
+Ersetze den Speziesnamen durch einen Eintrag derselben Ebene in der CSV. Hoehere Bosstiers erhoehen die Belohnung und den Levelvorsprung stufenweise; die Species-Power steigt zusaetzlich mit jeder Ebene. Mega-Bosse bleiben ab Ebene 06 aktiviert.
 
-## 2. NPC-Trainer
+## Trainer
 
-Die 12 Pixelmon-Presets liegen je Ebene in einem eigenen Ordner unter `src/main/resources/data/larielsbattletower/pixelmon/npc/preset/battle_tower/`. Jede Party wird beim Erzeugen des NPCs mit `pixelmon:random_combination` aus der angegebenen Liste gezogen. Untere Ebenen haben mehr Auswahl als Teamplaetze; ab Ebene 08 werden sechs aus einem groesseren Pool gezogen. So sind wiederholte Begegnungen nicht identisch.
+Es gibt zehn Trainer-Presets je Ebene (110 insgesamt), abgelegt in `src/main/resources/data/larielsbattletower/pixelmon/npc/preset/battle_tower/level00/` bis `level10/`. Ihre zufaellig zusammengestellten Parties verwenden pro Preset eine kuratierte Liste von zehn Kandidaten derselben PowerScore-Ebene. Die Teamgroesse waechst von drei auf sechs Pokemon; die Trainer nutzen Advanced-AI und feste Teamlevel als Untergrenze. Themen und Typen duerfen sich ueberschneiden, insbesondere in den kleineren Pools der obersten Ebenen.
 
-| Ebene | Trainer | Thema | Party bei Spawn |
-|---|---|---|---|
-| 00 | Mira | Erste Schritte und einfache Rollen | 3 aus 10 |
-| 01 | Taro | Status und kleine Tricks | 3-4 aus 10 |
-| 02 | Kira | Coverage und offensive Wechsel | 4 aus 10 |
-| 03 | Niko | Wasser-Pokemon und Tempo | 4-5 aus 10 |
-| 04 | Sora | Defensive Utility und Trick Room | 4-5 aus 10 |
-| 05 | Sol | Sonne und Feuer-/Pflanzen-Druck | 4-5 aus 10 |
-| 06 | Bram | Sand, Boden und Stahl | 5-6 aus 10 |
-| 07 | Inez | Terrain, Setup und offensive Synergien | 5-6 aus 10 |
-| 08 | Vale | Stahl-Kern und seltene starke Spezies | 6 aus 10 |
-| 09 | Rhea | Pseudo-Legendaries und Hyper Offense | 6 aus 11 |
-| 10 | Oren | Legendäre/Mysteriöse Endgame-Auswahl | 6 aus 16 |
-| 11 | Astra | Finalpruefung mit Arceus/Eternatus im Pool | 6 aus 8 |
+Beim Kampfstart skaliert das Mod die temporaeren Battle-Pokemon jedes Battle-Tower-Trainers auf das Maximum aus dem hoechsten Spieler-Pokemon und dem hoechsten Preset-Teamlevel. Kein Trainer wird dadurch unter seine feste Ebenen-Untergrenze skaliert; ist das Spielerteam hoeher, steigt das gesamte gegnerische Team auf dieses Level. Pixelmon kopiert das Trainerteam fuer den Kampf, sodass die Skalierung temporaer bleibt und das gespeicherte Preset-Team unveraendert ist. Die Pixelmon-NPC-Preset-Codec bietet kein BossTier-Feld fuer Trainer, daher wird die Skalierung ueber Pixelmons temporaere Battle-Level umgesetzt. Die Preset-Namen beginnen mit `BT Ebene NN - `; dieses Praefix dient dem Runtime-Hook als Erkennung und muss fuer weitere Battle-Tower-Trainer beibehalten werden.
 
-Die Presets sind normale Pixelmon-NPC-Preset-IDs und koennen direkt gespawnt werden:
+| Ebene | Preset-Namen | Team bei Spawn | Level | BT bei Sieg | bossCounter bei Sieg |
+|---|---|---:|---:|---:|---:|
+| 00 | Mira, Lio, Nia, Theo, Mina, Finn, Yuki, Olli, Rina, Kian | 3 aus 10 | 5 | 25 | 5 |
+| 01 | Taro, Maya, Luca, Emma, Ben, Zoey, Erik, Mila, Noah, Tara | 4 aus 10 | 10 | 40 | 5 |
+| 02 | Kira, Alex, Jette, Leon, Hana, Jannik, Amira, Joris, Lena, Mats | 4 aus 10 | 15 | 60 | 5 |
+| 03 | Niko, Elif, Paul, Juna, Emil, Freya, Tom, Aylin, Luis, Greta | 5 aus 10 | 20 | 80 | 5 |
+| 04 | Sora, Enno, Maja, Viktor, Nele, Robin, Keno, Liv, Oskar, Selma | 5 aus 10 | 25 | 100 | 5 |
+| 05 | Sol, Aria, Felix, Jule, Dante, Carla, Mika, Ronja, Pepe, Ivo | 5 aus 10 | 30 | 125 | 5 |
+| 06 | Bram, Yara, Malte, Lasse, Miro, Tilda, Sam, Ella, Juri, Nora | 6 aus 10 | 35 | 150 | 5 |
+| 07 | Inez, Axel, Miko, Rieke, David, Alva, Kalle, Pia, Timo, Lara | 6 aus 10 | 40 | 180 | 5 |
+| 08 | Vale, Vera, Marco, Anne, Hannes, Ralf, Elisa, Benno, Lene, Silas | 6 aus 10 | 45 | 220 | 5 |
+| 09 | Rhea, Arno, Clara, Enya, Fiete, Jo, Maren, Per, Nova, Justus | 6 aus 10 | 50 | 275 | 5 |
+| 10 | Astra, Oren, Nives, Kato, Lian, Hilda, Jaro, Suri, Tarek, Vela | 6 aus 10 | 55 | 350 | 5 |
 
-```text
-/npc spawn larielsbattletower:battle_tower/level00/mira
-/npc spawn larielsbattletower:battle_tower/level01/taro
-/npc spawn larielsbattletower:battle_tower/level02/kira
-/npc spawn larielsbattletower:battle_tower/level03/niko
-/npc spawn larielsbattletower:battle_tower/level04/sora
-/npc spawn larielsbattletower:battle_tower/level05/sol
-/npc spawn larielsbattletower:battle_tower/level06/bram
-/npc spawn larielsbattletower:battle_tower/level07/inez
-/npc spawn larielsbattletower:battle_tower/level08/vale
-/npc spawn larielsbattletower:battle_tower/level09/rhea
-/npc spawn larielsbattletower:battle_tower/level10/oren
-/npc spawn larielsbattletower:battle_tower/level11/astra
-```
+Alle Trainer-Presets addieren beim erfolgreichen `pixelmon:win_battle`-Event sowohl die oben genannte BT-Belohnung als auch `bossCounter 5` direkt dem Spieler; Niederlagen geben keine dieser Belohnungen. Die Trainer geben pro Ebene mehr BT als ein einzelner Boss derselben Ebene, weil ein Trainerkampf ein groesseres Team und Advanced-AI umfasst. Die Auszahlung steigt in jeder Ebene.
 
-Ein vorhandener Random-NPC-Command kann diese IDs als Auswahl verwenden; seine Implementierung bleibt unangetastet. Nach Einbau des Mods bzw. Neuladen der Datapacks stehen die Presets im Pixelmon-NPC-Preset-Register bereit. Die Trainer verwenden Advanced-AI, Einzelkaempfe und feste Teamlevel von 5 bis 60; Mega, Dynamax und Terakristallisierung sind nicht aktiviert.
+Die Begruessungen verwenden Uebersetzungsschluessel statt fest codiertem Text. Pixelmon wertet diese als translatable Components aus den Dateien `assets/larielsbattletower/lang/de_de.json` und `assets/larielsbattletower/lang/en_us.json` aus.
+
+Beispiel-Spawn: `/npc spawn larielsbattletower:battle_tower/level00/mira` oder `/npc spawn larielsbattletower:battle_tower/level10/astra`. Der Preset-Identifier folgt fuer alle Trainer dem Schema `larielsbattletower:battle_tower/<Ebene>/<kleingeschriebener-Name>`; dadurch kann der vorhandene Random-NPC-Command die 110 Presets auswaehlen.
+
+Die feste Trainer-Auszahlung steigt mit jeder Ebene und liegt ueber der entsprechenden Einzelboss-Belohnung, da Trainer sechs Pokemon und Advanced-AI einsetzen. BossTier-JSONs steuern weiterhin nur die einzeln gespawnten Boss-Pokemon; Trainer skalieren separat im Kampf.

@@ -1,7 +1,16 @@
 package de.lariel.battletower;
 
+import com.pixelmonmod.pixelmon.Pixelmon;
 import com.pixelmonmod.pixelmon.api.config.api.yaml.YamlConfigFactory;
+import com.pixelmonmod.pixelmon.api.events.npc.NPCEvent;
+import com.pixelmonmod.pixelmon.api.storage.PlayerPartyStorage;
+import com.pixelmonmod.pixelmon.api.storage.StorageProxy;
+import com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant;
+import com.pixelmonmod.pixelmon.battles.controller.participants.EntityParticipant;
+import com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper;
+import com.pixelmonmod.pixelmon.entities.npcs.NPC;
 import de.lariel.battletower.config.LarielsBattleTowerConfig;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,6 +44,7 @@ public class LarielsBattleTowerModFile {
         reloadConfig();
 
         bus.addListener(LarielsBattleTowerModFile::onModLoad);
+        Pixelmon.EVENT_BUS.addListener(LarielsBattleTowerModFile::onBattleTowerTrainerBattle);
     }
 
     public static void onModLoad(FMLCommonSetupEvent event) {
@@ -47,6 +57,47 @@ public class LarielsBattleTowerModFile {
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
+    }
+
+    public static void onBattleTowerTrainerBattle(NPCEvent.StartBattle event) {
+        NPC trainer = event.getNPC();
+        if (trainer.getCustomName() == null || !trainer.getCustomName().getString().startsWith("BT Ebene ")) {
+            return;
+        }
+
+        if (!(event.getPlayer() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        PlayerPartyStorage playerParty = StorageProxy.getPartyNow(player);
+        if (playerParty == null || trainer.getParty() == null) {
+            LOGGER.warn("Cannot level-scale Battle Tower trainer {} because a party is unavailable.", trainer.getUUID());
+            return;
+        }
+
+        int battleLevel = Math.max(playerParty.getHighestLevel(), trainer.getParty().getHighestLevel());
+        for (BattleParticipant participant : event.getParticipants()) {
+            if (!(participant instanceof EntityParticipant trainerParticipant)
+                    || participant.getEntity() == null
+                    || !participant.getEntity().getUUID().equals(trainer.getUUID())) {
+                continue;
+            }
+
+            PixelmonWrapper[] battlePokemon = trainerParticipant.allPokemon;
+            if (battlePokemon == null || battlePokemon.length == 0) {
+                LOGGER.warn("Cannot level-scale Battle Tower trainer {} because its battle party is empty.", trainer.getUUID());
+                return;
+            }
+
+            for (PixelmonWrapper pokemon : battlePokemon) {
+                if (pokemon != null) {
+                    pokemon.setTempLevel(battleLevel);
+                }
+            }
+            return;
+        }
+
+        LOGGER.warn("Cannot find the battle participant for Battle Tower trainer {}.", trainer.getUUID());
     }
 
     @SubscribeEvent
